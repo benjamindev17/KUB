@@ -46,3 +46,7 @@ Le numéro d'une localisation sert de clé dans la progression. **On n'insère d
 ## Les images
 
 Elles sont dessinées en 3D puis rangées dans `assets/images/`. Les capitales ont chacune une carte, un masque (ce qui passe devant le vélo) et, pour chaque localisation, un plateau et une planche de deux objets. L'accueil n'attend que Rotterdam ; le reste arrive derrière.
+
+## Sans réseau
+
+Une fois le jeu ouvert, `src/hors-ligne.js` envoie à `service.js` la liste de tout ce que la visite a chargé, et le navigateur le garde. La page elle-même est toujours demandée au réseau d'abord : une mise à jour arrive donc à l'ouverture suivante. Les capitales jamais ouvertes ont encore besoin du réseau la première fois.

@@ -31,6 +31,7 @@ npm run verifie    # tout ce que GitHub vérifie
 
 ```
 index.html             la page
+service.js             garde le jeu sur l'appareil, pour jouer sans réseau
 src/
   main.js              le départ
   boucle.js            ce qui se passe à chaque image

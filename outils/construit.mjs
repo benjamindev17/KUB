@@ -11,7 +11,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
-const EN_LIGNE = ['index.html', 'manifest.webmanifest', 'assets', 'src', 'styles'];
+const EN_LIGNE = ['index.html', 'manifest.webmanifest', 'service.js', 'assets', 'src', 'styles'];
 
 const [, , environnement, sortie] = process.argv;
 if (!['production', 'staging'].includes(environnement) || !sortie) {

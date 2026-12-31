@@ -1,6 +1,6 @@
 /* Le navigateur pour src/, Node pour le reste. Aucune dépendance : les règles sont listées une à une. */
 const navigateur =
-  'AudioContext CSS Image Path2D ResizeObserver URL URLSearchParams addEventListener atob btoa cancelAnimationFrame clearTimeout console crypto document fetch history localStorage location matchMedia navigator performance requestAnimationFrame sessionStorage setTimeout window';
+  'AudioContext Blob CSS DecompressionStream Image Path2D ResizeObserver Response URL URLSearchParams addEventListener atob btoa cancelAnimationFrame clearTimeout console crypto document fetch history localStorage location matchMedia navigator performance requestAnimationFrame sessionStorage setTimeout window';
 const node = 'Buffer URL console process setTimeout';
 const globales = noms => Object.fromEntries(noms.split(' ').map(n => [n, 'readonly']));
 
@@ -29,5 +29,6 @@ export default [
   { ignores: ['_site/**'] },
   { files: ['**/*.{js,mjs}'], languageOptions: { ecmaVersion: 2024, sourceType: 'module' }, rules: regles },
   { files: ['src/**'], languageOptions: { globals: globales(navigateur) } },
-  { files: ['outils/**', 'tests/**', '*.js'], languageOptions: { globals: globales(node) } },
+  { files: ['service.js'], languageOptions: { globals: globales('AbortSignal Response URL caches fetch self') } },
+  { files: ['outils/**', 'tests/**', 'eslint.config.js'], languageOptions: { globals: globales(node) } },
 ];

@@ -14,6 +14,7 @@ import { brancheGestes } from './ecrans/jeu/gestes.js';
 import { remplitModes } from './ecrans/modes.js';
 import { brancheNavigation, montreEcran } from './ecrans/navigation.js';
 import { etat } from './etat.js';
+import { gardeSurLAppareil } from './hors-ligne.js';
 import { suitLaTaille } from './mise-en-page.js';
 import { $ } from './outils/dom.js';
 import { reprendDuLien } from './sauvegarde/lien.js';
@@ -22,7 +23,7 @@ import { sauve } from './sauvegarde/sauvegarde.js';
 import { brancheSons } from './sons/sons.js';
 import { prepare as prepareLesSons } from './sons/synthese.js';
 
-reprendDuLien();
+await reprendDuLien();
 brancheSons();
 brancheNavigation();
 brancheGlobe();
@@ -62,4 +63,5 @@ async function chargeLaSuite() {
   if (etat.phase === 'modes' && sauve.ville) remplitModes();
   for (let c = 1; c < CAPITALES.length; c++)
     if (capitaleOuverte(c) && !art.cartes[c]) await chargeCapitale(c).catch(() => {});
+  gardeSurLAppareil();
 }
