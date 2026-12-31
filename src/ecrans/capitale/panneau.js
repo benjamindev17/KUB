@@ -128,7 +128,7 @@ function choisitLocalisation(m) {
   etat.lieu = m;
   etat.lieuT = 0;
   if (localisationOuverte(m)) retiens(m);
-  teintePage(DECORS[m].ciel[1]);
+  teintePage(DECORS[m].ciel);
   if (etat.panneau) envoieVelo(m);
   marquePuce();
   const L = LOCALISATIONS[m],

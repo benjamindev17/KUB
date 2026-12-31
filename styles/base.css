@@ -1,12 +1,15 @@
 /* Les couleurs, les polices, et ce que toute la page partage. */
 :root {
   color-scheme: light;
+  /* les couleurs du ciel : le jeu les change avec la localisation (teintePage) */
   --fond: #a03fc6;
+  --ciel: linear-gradient(#5f2fc4, #a03fc6 26%, #ea589c 52%, #fb6c66 78%, #ff9d4e);
   --carte: #fff8f3;
   --trait: #c9b3dc;
   --texte: #3b1263;
   --sourd: #6b4a86;
   --titre: Unbounded, Montserrat, system-ui, sans-serif;
+  --courant: Figtree, Montserrat, system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -22,11 +25,10 @@ body {
   background: var(--fond);
 }
 body {
-  font:
-    500 17px/1.45 Figtree,
-    Montserrat,
-    system-ui,
-    sans-serif;
+  /* Sur un téléphone à encoche, le jeu reste dans la partie sûre de l'écran, et le ciel continue derrière. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--ciel);
+  font: 500 17px/1.45 var(--courant);
   color: var(--texte);
   -webkit-text-size-adjust: 100%;
   touch-action: none;

@@ -39,7 +39,7 @@ Une case vaut 0 si elle est vide, 1 à 5 pour une couleur, 6 pour l'acier gris, 
 
 `sauvegarde/sauvegarde.js` la garde dans le navigateur. `main`, `staging` et l'ordinateur ont chacun la leur. Celle de `staging` part de la vraie, sans jamais y toucher.
 
-Quand deux copies se rencontrent, `fusionne` garde le meilleur de chacune : on ne peut pas perdre une médaille.
+Quand deux copies se rencontrent, `fusionne` garde le meilleur de chacune : on ne peut pas perdre une médaille. C'est ainsi que la progression suit le joueur d'un appareil à l'autre ([les comptes](comptes.md)).
 
 Le numéro d'une localisation sert de clé dans la progression. **On n'insère donc jamais une localisation au milieu de la liste**, et on ne change pas l'ordre des jeux.
 

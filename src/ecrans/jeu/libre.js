@@ -37,7 +37,7 @@ export function lanceLibre(neuve) {
   etat.lieu = etat.avantLieu = G.m;
   etat.lieuT = 9;
   anim.geste = etat.temps;
-  teintePage(DECORS[G.m].ciel[1]);
+  teintePage(DECORS[G.m].ciel);
   enregistre();
   dit(reprise ? `Partie reprise. Score : ${G.score}.` : 'Mode libre. Nouvelle partie.');
   if (!sauve.vu.libre)
@@ -85,7 +85,7 @@ function passeLePalier({ palier, gris }) {
   etat.avantLieu = etat.lieu;
   etat.lieu = m;
   etat.lieuT = -retard;
-  teintePage(DECORS[m].ciel[1]);
+  teintePage(DECORS[m].ciel);
   annonce(`Palier ${palier}`, retard, 1.15);
   plusTard(retard, () => {
     son.etage();

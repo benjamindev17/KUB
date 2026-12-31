@@ -14,14 +14,23 @@
   background: #fff;
   color: #5a1fa8;
 }
+/* Le bouton de Google, comme Google le demande : son logo en couleurs, sur fond blanc. */
+#bas #google {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1f1f1f;
+  font: 700 18px/1.2 var(--courant);
+}
+#google:disabled {
+  opacity: 0.75;
+}
 #attente {
   position: absolute;
   inset: 0;
   z-index: 6;
   color: #fff;
-  background:
-    radial-gradient(circle max(75vw, 34vh) at 50% 106%, #ffe59a8c, #ffe59a40 35%, #ffe59a00),
-    linear-gradient(#5f2fc4, #a03fc6 26%, #ea589c 52%, #fb6c66 78%, #ff9d4e);
+  background: radial-gradient(circle max(75vw, 34vh) at 50% 106%, #ffe59a8c, #ffe59a40 35%, #ffe59a00), var(--ciel);
 }
 #attente img {
   --l: min(100vw, 94.5vh, 500px);

@@ -11,8 +11,8 @@ const lis = cle => {
   }
 };
 
-export const sauve = {
-  son: true,
+const vierge = () => ({
+  joueur: null, // le compte auquel appartient cette progression
   vu: {}, // les nouveautés déjà expliquées
   rec: {}, // le meilleur score de chaque jeu : { '4-2': 61 } pour le jeu 3 de la localisation 4
   stat: {}, // par jeu : e essais, r réussites, b blocages, t secondes, p pièces
@@ -23,8 +23,8 @@ export const sauve = {
   vus: {}, // dans chaque capitale, combien de localisations on a déjà vues ouvertes
   libre: { rec: 0, pal: 0, n: 0 }, // mode libre : record, meilleur palier, parties
   cours: null, // la partie libre en cours
-  ...lis(CLE),
-};
+});
+export const sauve = { son: true, ...vierge(), ...lis(CLE) };
 
 export const enregistre = () => {
   try {
@@ -65,4 +65,12 @@ export function fusionne(d = {}) {
 }
 const plusGrand = (a, b = {}) => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, Math.max(v, +b?.[k] || 0)]));
 
-fusionne(ENVIRONNEMENT === 'staging' ? lis('kub') : {}); // staging part toujours de la vraie progression
+/* Repart d'une progression vide, pour un autre joueur. */
+export function remetAZero() {
+  Object.assign(sauve, vierge());
+  fusionne();
+}
+
+/* Staging part toujours de la vraie progression, si elle n'est pas celle d'un autre. */
+const vraie = ENVIRONNEMENT === 'staging' ? lis('kub') : {};
+fusionne(!vraie.joueur || vraie.joueur === sauve.joueur ? vraie : {});

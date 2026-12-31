@@ -212,7 +212,7 @@ export function ouvreAccueil() {
   anim.eclats = [];
   anim.cueillis = [];
   anim.rayons = [];
-  teintePage(DECORS[0].ciel[1]);
+  teintePage(DECORS[0].ciel);
   fermeDialogue();
   montreEcran();
 }

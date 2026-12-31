@@ -69,6 +69,8 @@ export function ouvreNotice(surLesPoints) {
         <h3>Ouvrir les localisations</h3>
         <p>Une localisation s’ouvre quand le total de tes points atteint son nombre. Tu en as <b>${points()}</b>.</p>
         ${ouvertures()}
+        <h3>Ton compte</h3>
+        <p>Le jeu garde ton compte Google (nom et adresse) et ta progression, pour que tu la retrouves sur tous tes appareils. Rien d’autre. Tu peux tout effacer dans les options.</p>
       </div>`,
       [[etat.partie ? 'Continuer' : 'Fermer', fermeDialogue]],
     );

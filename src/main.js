@@ -3,6 +3,7 @@ import { art, chargeAccueil, chargeCapitale, chargeGlobe, chargeVelo, chargeVols
 import { app } from './affichage/toile.js';
 import { demarre } from './boucle.js';
 import { CAPITALES } from './capitales/index.js';
+import { accueilAffiche, ouvreLeCompte } from './compte/compte.js';
 import { brancheCamera } from './ecrans/capitale/camera.js';
 import { entreCapitale, ouvreCapitale } from './ecrans/capitale/capitale.js';
 import { branchePanneau } from './ecrans/capitale/panneau.js';
@@ -32,6 +33,7 @@ brancheBilan();
 brancheGestes();
 entreCapitale(0);
 suitLaTaille();
+ouvreLeCompte();
 
 chargeAccueil().then(ouvre, () => ($('#attente p').textContent = 'Images indisponibles. Recharge la page.'));
 
@@ -42,6 +44,7 @@ function ouvre() {
   setTimeout(() => app.classList.remove('premier'), 1500);
   montreEcran();
   demarre();
+  accueilAffiche();
   chargeLaSuite();
 }
 

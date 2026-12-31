@@ -29,6 +29,11 @@ On n'écrit ni « monde », ni « niveau », ni « ville ».
 - Le numéro d'une localisation et le rang d'un jeu sont des clés de sauvegarde : ne jamais les décaler.
 - Une forme de pièce s'ajoute toujours à la fin de `moteur/pieces.js`, sinon tous les tirages changent.
 
+## Les comptes
+
+- On joue avec un compte Google, sauf sur l'ordinateur de développement. Le jeu doit rester jouable sans réseau une fois connecté.
+- La fiche d'un joueur ne contient que sa progression. Y ajouter un champ demande de changer `firebase/firestore.rules` et de publier ces règles d'abord. Voir `docs/comptes.md`.
+
 ## Mettre en ligne
 
 `staging` et `main` partent ensemble sur GitHub Pages par `.github/workflows/mise-en-ligne.yml`. Un envoi sur `staging` suffit pour mettre à jour l'adresse d'essai. Voir `README.md`.

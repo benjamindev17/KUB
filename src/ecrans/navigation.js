@@ -1,5 +1,6 @@
 /* Ce que chaque écran montre, et où mènent les boutons qui l'entourent. */
 import { app } from '../affichage/toile.js';
+import { peutJouer } from '../compte/compte.js';
 import { etat } from '../etat.js';
 import { $, vibre } from '../outils/dom.js';
 import { son } from '../sons/sons.js';
@@ -32,7 +33,10 @@ export function montreEcran() {
     accueil = phase === 'accueil',
     capitale = phase === 'capitale';
   app.classList.toggle('sur-carte', capitale || phase === 'globe');
-  $('#bas').hidden = $('#profil').hidden = !accueil;
+  $('#bas').hidden = !accueil;
+  $('#jouer').hidden = !peutJouer();
+  $('#google').hidden = peutJouer();
+  $('#profil').hidden = !accueil || !peutJouer();
   $('#retour').hidden = accueil;
   $('#moi').hidden = phase !== 'profil';
   $('#modes').hidden = phase !== 'modes';

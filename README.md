@@ -41,11 +41,13 @@ src/
   affichage/           les images, les blocs, les étincelles
   sons/                les sons, fabriqués par le calcul
   sauvegarde/          la progression et ce qu'elle ouvre
+  compte/              la connexion Google et la progression en ligne
   outils/              petites fonctions communes
 styles/                une feuille par écran
 assets/                les images et les icônes
 tests/                 node --test
 outils/                le serveur local et la mise en ligne
+firebase/              les règles de la base de données
 ```
 
-Pour aller plus loin : [comment c'est construit](docs/architecture.md), [ajouter une localisation](docs/ajouter-une-localisation.md).
+Pour aller plus loin : [comment c'est construit](docs/architecture.md), [les comptes](docs/comptes.md), [ajouter une localisation](docs/ajouter-une-localisation.md).
