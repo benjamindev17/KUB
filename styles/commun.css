@@ -1,0 +1,115 @@
+/* Les pièces qui reviennent sur plusieurs écrans : boutons, étiquettes fermées, médailles, patchs. */
+.coin {
+  position: absolute;
+  top: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: #fff;
+  background: #ffffff2e;
+  display: grid;
+  place-items: center;
+}
+.sur-carte .coin {
+  background: #3a1068b3;
+}
+.sur-carte .coin:active {
+  background: #3a1068;
+}
+.coin svg {
+  width: 24px;
+  height: 24px;
+}
+.coin:active {
+  background: #ffffff55;
+}
+#retour,
+#profil {
+  left: 14px;
+}
+#options {
+  right: 14px;
+}
+.gros {
+  min-height: 56px;
+  padding: 6px 26px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #7a3ff0, #d93a90 58%, #f2643c);
+  color: #fff;
+  font: 800 19px/1.15 var(--titre);
+}
+.gros:active {
+  filter: brightness(0.88);
+}
+.clos:not(.repere) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 15px 0 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font: 800 17px/1 var(--titre);
+  color: #fff;
+  background: #3a1068e6;
+}
+.clos .cadenas {
+  width: 20px;
+  height: 20px;
+}
+.non b,
+.non .clos {
+  animation: refus 0.34s linear;
+}
+@keyframes refus {
+  20%,
+  60% {
+    margin-left: -9px;
+  }
+  40%,
+  80% {
+    margin-left: 9px;
+  }
+}
+.ecusson {
+  position: absolute;
+  right: -21px;
+  top: -23px;
+  width: 48px;
+  aspect-ratio: 152/164;
+  background: url(../assets/images/medailles/patchs.webp) calc(var(--i) * 25%) 0/500% 100%;
+  transform: rotate(11deg);
+}
+.ecusson.neuf {
+  animation: coud 0.46s 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes coud {
+  from {
+    transform: scale(3) rotate(-30deg);
+    opacity: 0;
+  }
+}
+.med {
+  display: block;
+  aspect-ratio: 320/352;
+  background: url(../assets/images/medailles/medailles.webp) calc(var(--i) * 25%) 0/500% 100%;
+}
+.cadenas rect {
+  fill: currentColor;
+  stroke: none;
+}
+.cadenas path {
+  stroke-width: 2.6;
+}
+@keyframes entre {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes clac {
+  from {
+    transform: scale(1.7) rotate(-12deg);
+    opacity: 0.2;
+  }
+}

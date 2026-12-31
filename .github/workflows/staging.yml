@@ -1,0 +1,21 @@
+# Un envoi sur staging : on vérifie tout, puis on relance la mise en ligne, qui prend toujours les deux branches.
+name: Staging
+
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  verifie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm run verifie
+      - name: Lance la mise en ligne
+        run: gh workflow run mise-en-ligne.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

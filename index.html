@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>KUB</title>
+    <meta
+      name="description"
+      content="Un jeu de blocs à jouer seul : casse des lignes, gagne des médailles et ouvre Rotterdam, Bruxelles, Paris et la Bretagne."
+    />
+    <meta name="theme-color" content="#5f2fc4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KUB" />
+    <meta property="og:description" content="Casse des lignes, gagne des médailles, ouvre Rotterdam, Bruxelles, Paris et la Bretagne." />
+    <meta property="og:url" content="https://benjamindev17.github.io/KUB/" />
+    <meta property="og:image" content="https://benjamindev17.github.io/KUB/assets/images/logo/partage.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Ajouté à l'écran d'accueil, le jeu s'ouvre en plein écran. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icones/kub-48.png" sizes="48x48" />
+    <link rel="icon" href="assets/icones/kub-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/icones/kub-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="KUB" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Unbounded:wght@600;800&display=swap"
+    />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/commun.css" />
+    <link rel="stylesheet" href="styles/accueil.css" />
+    <link rel="stylesheet" href="styles/modes.css" />
+    <link rel="stylesheet" href="styles/globe.css" />
+    <link rel="stylesheet" href="styles/capitale.css" />
+    <link rel="stylesheet" href="styles/panneau.css" />
+    <link rel="stylesheet" href="styles/dialogues.css" />
+    <link rel="stylesheet" href="styles/bilan.css" />
+    <link rel="stylesheet" href="styles/profil.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <h1 class="sr">KUB</h1>
+
+      <!-- Le jeu se dessine ici ; le reste se pose par-dessus. -->
+      <canvas
+        id="scene"
+        tabindex="0"
+        role="application"
+        aria-label="Grille de 8 lignes sur 8 colonnes. Touches 1, 2 et 3 pour choisir une pièce, flèches pour la déplacer, Entrée pour la poser."
+      ></canvas>
+
+      <!-- La carte d'une capitale : un sol invisible qu'on fait glisser, et les étiquettes. -->
+      <div id="tour" class="fixe" hidden><div id="sol"></div></div>
+      <div id="reperes" aria-hidden="true" hidden></div>
+
+      <div id="modes" role="group" aria-label="Mode de jeu" hidden>
+        <button id="histoire"><canvas aria-hidden="true"></canvas><b>Mode histoire</b></button>
+        <button id="infini" aria-label="Mode libre">
+          <canvas aria-hidden="true"></canvas><b>Mode libre</b><span class="etat" hidden></span>
+        </button>
+      </div>
+
+      <div id="capitales" role="group" aria-label="Capitales" hidden></div>
+
+      <section id="moi" aria-labelledby="mt" hidden>
+        <h2 id="mt">Profil</h2>
+        <div class="vitrine"></div>
+        <ul class="stats" tabindex="0" aria-label="Statistiques"></ul>
+      </section>
+
+      <button id="profil" class="coin" aria-label="Profil" hidden>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4.2" />
+          <path d="M4 20.4c.8-4.2 3.9-6.4 8-6.4s7.2 2.2 8 6.4" />
+        </svg>
+      </button>
+      <button id="retour" class="coin" aria-label="Quitter la partie" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button id="options" class="coin" aria-label="Options">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+          <circle cx="16" cy="7" r="2.6" />
+          <circle cx="8" cy="17" r="2.6" />
+        </svg>
+      </button>
+
+      <div id="bas" hidden><button id="jouer" class="gros">Jouer</button></div>
+
+      <button id="points" hidden><i class="med" style="--i: 2"></i><b></b></button>
+      <button id="dezoome" aria-label="Revoir toute la capitale" hidden></button>
+      <section id="panneau" aria-label="Jeux">
+        <div id="pages"></div>
+        <div id="puces"></div>
+      </section>
+
+      <div id="voile" hidden>
+        <div class="carte" id="carte" role="dialog" aria-modal="true" aria-labelledby="ct"></div>
+      </div>
+      <div id="attente">
+        <img src="assets/images/logo/logo.webp" fetchpriority="high" alt="" />
+        <p></p>
+      </div>
+      <p id="bulle" aria-hidden="true" hidden></p>
+      <p id="dit" class="sr" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

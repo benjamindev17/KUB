@@ -1,0 +1,214 @@
+/* Les cartes qui s'ouvrent par-dessus le jeu, les options et la notice. */
+#voile {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #3a106899;
+}
+.carte {
+  width: min(100%, 330px);
+  padding: 28px 22px 20px;
+  border-radius: 20px;
+  background: var(--carte);
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  animation: entre 0.18s ease-out;
+}
+.carte h2 {
+  margin: 0;
+  font: 800 23px/1.25 var(--titre);
+  text-wrap: balance;
+}
+.carte p {
+  margin: 0;
+  color: var(--sourd);
+}
+.carte p b {
+  color: var(--texte);
+}
+.carte .gros {
+  width: 100%;
+  margin-top: 8px;
+}
+.lien {
+  min-height: 48px;
+  font-weight: 700;
+}
+.ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-weight: 700;
+  font-size: 19px;
+}
+.bascule {
+  width: 68px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--trait);
+  position: relative;
+  transition: background 0.15s;
+}
+.bascule::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.bascule[aria-checked='true'] {
+  background: linear-gradient(100deg, #3fd79d, #4bc3e6);
+}
+.bascule[aria-checked='true']::after {
+  transform: translateX(28px);
+}
+.carte svg {
+  width: 22px;
+  height: 22px;
+}
+button.ligne {
+  width: 100%;
+  text-align: left;
+}
+.notice {
+  width: min(100%, 380px);
+  padding: 22px 0 14px;
+}
+.notice .gros {
+  width: auto;
+  margin: 6px 22px 0;
+}
+.texte {
+  max-height: min(62vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 22px;
+  text-align: left;
+}
+.texte h3 {
+  margin: 18px 0 4px;
+  font: 800 17px/1.3 var(--titre);
+}
+.texte h3:first-child {
+  margin-top: 0;
+}
+.texte h4 {
+  margin: 12px 0 2px;
+  font: 800 14px/1.3 var(--titre);
+}
+.texte p + p {
+  margin-top: 8px;
+}
+.exemple {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f1e4f8;
+  text-align: center;
+}
+.objets {
+  display: flex;
+  gap: 10px;
+}
+.objets i {
+  width: 46px;
+  height: 46px;
+  background: url(../assets/images/capitales/rotterdam/plage-objets.webp) 0 0/200% 100%;
+}
+.objets .b {
+  background-position: 100% 0;
+}
+.signe {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto -4px;
+  background: center/contain no-repeat;
+}
+.signe.gel {
+  background-image: url(../assets/images/blocs/glace.webp);
+}
+.signe.chrono,
+.signe.bombe {
+  background: url(../assets/images/blocs/marques.webp) 0 0/200% 100%;
+}
+.signe.bombe {
+  background-position: 100% 0;
+}
+.signe.or {
+  background: url(../assets/images/blocs/dore.webp) 20% 24%/160% auto no-repeat;
+}
+.signe.lumiere {
+  border-radius: 14%;
+  background:
+    url(../assets/images/blocs/lumiere.webp) 50% 50%/88% auto no-repeat,
+    linear-gradient(135deg, #6fb8ff, #a994ff);
+}
+.signe.monte {
+  background:
+    linear-gradient(#b287ff, #ff93d6) 0 100%/30% 30% no-repeat,
+    linear-gradient(#6fb8ff, #a994ff) 100% 100%/30% 30% no-repeat,
+    linear-gradient(#ffe26a, #ffb676) 100% 62%/30% 30% no-repeat;
+  position: relative;
+}
+.signe.monte::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 44%;
+  height: 52%;
+  transform: translateX(-50%);
+  background: #7a3ff0;
+  clip-path: polygon(50% 0, 100% 48%, 68% 48%, 68% 100%, 32% 100%, 32% 48%, 0 48%);
+}
+.neufs {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.neufs li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.neufs .signe {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+}
+.rangs {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+.rangs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-top: 1px solid #e6d6ef;
+  color: var(--texte);
+  font-weight: 700;
+}
+.rangs li:first-child {
+  border-top: 0;
+}
+.rangs b {
+  margin-left: auto;
+}
+.rangs .med {
+  width: 36px;
+}

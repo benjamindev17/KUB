@@ -1,0 +1,98 @@
+/* Le choix du mode, et la bulle qui dit pourquoi un choix est impossible. */
+#modes {
+  position: absolute;
+  inset: 76px 14px max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  width: min(100% - 28px, 480px);
+  margin: 0 auto;
+}
+#modes button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  color: #fff;
+  box-shadow: 0 14px 26px -10px #3a106899;
+  animation: arrive 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+#modes button + button {
+  animation-delay: 0.07s;
+}
+#modes.depart button {
+  animation-delay: 0.17s;
+}
+#modes.depart button + button {
+  animation-delay: 0.24s;
+}
+#modes button:active {
+  filter: brightness(0.92);
+}
+@keyframes arrive {
+  from {
+    transform: translateY(46px);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+#modes button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#3a106800 52%, #3a1068d9);
+}
+#modes b {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 19px;
+  z-index: 1;
+  text-align: left;
+  font: 800 27px/1.15 var(--titre);
+}
+#modes .etat {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 1;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0 15px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font: 800 16px/1 var(--titre);
+  color: #fff;
+  background: #3a1068b3;
+}
+#bulle {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -100%);
+  padding: 11px 17px;
+  border-radius: 16px;
+  background: var(--carte);
+  color: var(--texte);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -6px #3a1068b0;
+  pointer-events: none;
+  animation: bulle 0.2s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes bulle {
+  from {
+    transform: translate(-50%, -80%) scale(0.7);
+    opacity: 0;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  #modes {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    width: min(100% - 28px, 980px);
+    max-height: 620px;
+  }
+  #modes b {
+    font-size: 23px;
+  }
+}

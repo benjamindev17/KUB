@@ -1,0 +1,427 @@
+/* La fin d'un jeu : la médaille, la jauge, le score. Puis celle d'une partie libre. */
+.carte .total {
+  font: 800 38px/1.1 var(--titre);
+  color: var(--texte);
+}
+.bilan {
+  width: min(100%, 366px);
+  padding: 22px 22px 16px;
+  gap: 4px;
+  animation: none;
+}
+.podium {
+  position: relative;
+  height: 146px;
+  display: grid;
+  place-items: center;
+}
+.podium > i {
+  grid-area: 1/1;
+}
+.podium .med,
+.carte .total {
+  position: relative;
+  z-index: 1;
+}
+.halo,
+.flash,
+.brin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.halo {
+  width: 300px;
+  height: 300px;
+  margin: -150px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #ffd98a 0 8deg,
+    #ffd98a00 11deg 25deg,
+    #ffb3e6 28deg 36deg,
+    #ffb3e600 39deg 53deg,
+    #a9e4ff 56deg 64deg,
+    #a9e4ff00 67deg 81deg,
+    #ffd98a00 87deg 90deg
+  );
+  -webkit-mask: radial-gradient(closest-side, #000a 30%, #0000 86%);
+  mask: radial-gradient(closest-side, #000a 30%, #0000 86%);
+  animation: tourne 26s linear infinite;
+}
+@keyframes tourne {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.charge .podium .med {
+  animation: charge 1.04s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+@keyframes charge {
+  0% {
+    filter: none;
+    transform: none;
+  }
+  20% {
+    transform: translate(-1px, 1px) rotate(-1deg);
+  }
+  32% {
+    transform: translate(2px, -1px) rotate(1.5deg);
+  }
+  44% {
+    transform: translate(-2px, -1px) rotate(-2deg) scale(1.02);
+  }
+  55% {
+    transform: translate(3px, 1px) rotate(2deg) scale(1.03);
+  }
+  65% {
+    filter: brightness(1.3) saturate(1.1);
+    transform: translate(-3px, 1px) rotate(-3deg) scale(1.05);
+  }
+  74% {
+    transform: translate(4px, -2px) rotate(3deg) scale(1.07);
+  }
+  82% {
+    transform: translate(-4px, 2px) rotate(-4deg) scale(1.09);
+  }
+  90% {
+    filter: brightness(1.9);
+    transform: translate(4px, 1px) rotate(4deg) scale(1.12);
+  }
+  100% {
+    filter: brightness(3.2) drop-shadow(0 0 22px #fff);
+    transform: scale(1.2);
+  }
+}
+.flash {
+  width: 150px;
+  height: 150px;
+  margin: -75px;
+  border-radius: 50%;
+  background: radial-gradient(#fff 34%, #fff0 70%);
+  animation: flash 0.7s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  z-index: 2;
+}
+@keyframes flash {
+  from {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: scale(4.6);
+    opacity: 0;
+  }
+}
+.brin {
+  width: 13px;
+  height: 13px;
+  margin: -6px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 5px #ff9adf);
+  opacity: 0;
+  animation: brin 0.95s var(--d) cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  z-index: 2;
+}
+@keyframes brin {
+  0% {
+    transform: rotate(var(--a)) translateX(24px) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--a)) translateX(var(--l)) scale(1.9);
+    opacity: 0;
+  }
+}
+.podium .nait {
+  animation: nait 0.8s cubic-bezier(0.15, 1.5, 0.35, 1);
+}
+@keyframes nait {
+  0% {
+    transform: scale(0.3) rotate(-50deg);
+    filter: brightness(3);
+  }
+  40% {
+    filter: brightness(1.7);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes irise {
+  to {
+    background-position: -200% 0;
+  }
+}
+.secret .verdict strong {
+  background: linear-gradient(95deg, #5a3bd8, #d23ba8 45%, #1d8fd0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #0000;
+}
+.podium .med {
+  width: 134px;
+}
+.podium .clac {
+  animation: clac 0.36s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.podium .vide {
+  width: 118px;
+  height: 118px;
+  background: #eadcf2;
+  clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+}
+.barre {
+  position: relative;
+  height: 80px;
+  margin: 18px 24px 0 0;
+  --p: 0%;
+}
+.barre.pleine {
+  height: 60px;
+}
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17px;
+  height: 18px;
+  border-radius: 9px;
+  background: #e4d3ee;
+  overflow: hidden;
+}
+.rail i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #d2814f 9%, #c9cedb 39.3%, #ffc93a 69.7%, #5fdcd4);
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
+}
+.tete {
+  position: absolute;
+  left: var(--p);
+  top: 26px;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 6px #ff7a2e,
+    0 0 24px 8px #ff9a2e99;
+}
+.cran {
+  position: absolute;
+  left: var(--x);
+  top: 26px;
+  width: 50px;
+  margin: -27px -25px;
+}
+.cran .med {
+  filter: grayscale(1) brightness(1.08) contrast(0.7);
+  opacity: 0.8;
+  transform: scale(0.78);
+}
+.cran.ok .med {
+  filter: none;
+  opacity: 1;
+  transform: none;
+  animation: clac 0.36s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.cran b {
+  position: absolute;
+  inset: 58px -10px auto;
+  text-align: center;
+  font: 800 21px/1 var(--titre);
+  color: var(--texte);
+  visibility: hidden;
+}
+.fini .cran b {
+  visibility: visible;
+  animation: clac 0.36s 0.3s cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+}
+.but .med {
+  filter: grayscale(0.3);
+  opacity: 0.5;
+  transform: scale(0.84);
+}
+.presque .barre {
+  animation: tremble 0.34s linear;
+}
+.secret .rail i {
+  background: linear-gradient(90deg, #8ff0ff, #fff, #ffb0ec, #fff, #b9caff, #8ff0ff) 0 0/200% 100%;
+  animation: irise 2.2s linear infinite;
+}
+.suite {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.suite > div {
+  overflow: hidden;
+  min-height: 0;
+  display: grid;
+  gap: 4px;
+}
+.attend .suite {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.cote {
+  display: flex;
+  gap: 8px;
+}
+.cote .lien {
+  flex: 1;
+}
+.verdict {
+  display: grid;
+  gap: 3px;
+  padding: 8px 0 10px;
+}
+.nom {
+  padding: 16px 0 6px;
+}
+.carte .nom b {
+  position: relative;
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 21px;
+  font: 800 18px/1.1 var(--titre);
+  color: #fff;
+  background: #ff2456;
+}
+.verdict strong {
+  font: 800 25px/1.2 var(--titre);
+}
+.fini .suite > div {
+  animation: entre 0.3s ease-out;
+}
+.fini .total {
+  animation: clac 0.42s 0.1s cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+}
+.fixe .total,
+.fixe .cran .med,
+.fixe .cran b,
+.fixe .suite > div {
+  animation: none;
+}
+.bilan .total {
+  font-size: 54px;
+  line-height: 1.05;
+}
+.mieux .podium .med {
+  animation: fete 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.bilan .gros {
+  margin: 0 0 2px;
+}
+.bilan .gros:focus-visible {
+  outline-offset: -5px;
+}
+@keyframes fete {
+  0% {
+    transform: scale(0.8);
+  }
+  45% {
+    transform: scale(1.16) rotate(5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes tremble {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+.libre .podium {
+  height: 118px;
+}
+.libre .podium canvas {
+  width: 190px;
+  height: 190px;
+  margin: -36px;
+  position: relative;
+  z-index: 1;
+}
+.libre.simple .podium {
+  height: 88px;
+}
+.libre.simple .podium canvas {
+  width: 140px;
+  height: 140px;
+  margin: -26px;
+}
+.libre .total {
+  font-size: 52px;
+  line-height: 1.15;
+}
+.mention {
+  padding: 0 0 12px;
+  font: 800 18px/1.3 var(--titre);
+}
+.libre.fete .total span {
+  background: linear-gradient(95deg, #e8590c, #e03a8c 55%, #7a3ff0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #0000;
+}
+.libre.fete .podium canvas {
+  animation: clac 0.4s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.libre.fete.ok .total {
+  animation: fete 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.libre.fete .mention {
+  color: #c0266e;
+}
+@media (max-height: 600px) {
+  .carte {
+    padding: 18px 20px 10px;
+    gap: 7px;
+    max-height: calc(100% - 8px);
+    overflow: auto;
+    touch-action: pan-y;
+  }
+  .podium {
+    height: 92px;
+  }
+  .podium .med {
+    width: 84px;
+  }
+  .podium .vide {
+    width: 74px;
+    height: 74px;
+  }
+  .carte .total {
+    font-size: 30px;
+  }
+  .barre {
+    margin-top: 14px;
+    height: 74px;
+  }
+  .barre.pleine {
+    height: 54px;
+  }
+  .bilan .total {
+    font-size: 42px;
+  }
+  .verdict {
+    padding: 4px 0 6px;
+  }
+  .lien {
+    min-height: 44px;
+  }
+  .carte .gros {
+    margin-top: 2px;
+    min-height: 52px;
+  }
+}

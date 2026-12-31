@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Chaque joueur connecté lit, écrit et efface sa propre fiche, et rien d'autre.
+service cloud.firestore {
+  match /databases/{base}/documents {
+
+    // joueurs : le vrai jeu ; joueurs-staging : la version d'essai.
+    match /{fiches}/{joueur} {
+      allow read, delete: if cEstSaFiche();
+      allow create, update: if cEstSaFiche() && ficheValable(request.resource.data);
+
+      function cEstSaFiche() {
+        return fiches in ['joueurs', 'joueurs-staging']
+          && request.auth != null
+          && request.auth.uid == joueur;
+      }
+    }
+
+    // Une fiche ne contient que la progression, et elle reste petite.
+    function ficheValable(f) {
+      return f.keys().hasOnly(['rec', 'stat', 'tot', 'libre', 'vu', 'vus', 'maj'])
+        && f.rec is map && f.rec.size() <= 500
+        && f.stat is map && f.stat.size() <= 500
+        && f.tot is map && f.tot.size() <= 10
+        && f.libre is map && f.libre.size() <= 10
+        && f.vu is map && f.vu.size() <= 30
+        && f.vus is map && f.vus.size() <= 30
+        && f.maj == request.time;
+    }
+  }
+}

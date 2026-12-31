@@ -1,0 +1,55 @@
+# Met en ligne les deux versions du jeu sur la même page publique :
+#   main     → https://benjamindev17.github.io/KUB/
+#   staging  → https://benjamindev17.github.io/KUB/staging/
+# Part à chaque envoi sur main. Un envoi sur staging la lance aussi (voir staging.yml).
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mise-en-ligne
+  cancel-in-progress: false
+
+jobs:
+  fabrique:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: main
+      - uses: actions/checkout@v7
+        with:
+          ref: staging
+          path: staging
+
+      # Rien ne part en ligne si une règle du jeu est cassée.
+      - name: Tests de main
+        run: node --test
+        working-directory: main
+
+      - run: node main/outils/construit.mjs production _site
+      - run: node staging/outils/construit.mjs staging _site/staging
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publie:
+    needs: fabrique
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v5
