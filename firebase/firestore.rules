@@ -1,6 +1,7 @@
 rules_version = '2';
 
 // Chaque joueur connecté lit, écrit et efface sa propre fiche, et rien d'autre.
+// Seule exception : les passages, qui ramènent la connexion au jeu sur iPhone.
 service cloud.firestore {
   match /databases/{base}/documents {
 
@@ -14,6 +15,19 @@ service cloud.firestore {
           && request.auth != null
           && request.auth.uid == joueur;
       }
+    }
+
+    // Une boîte fermée à clé, posée dans la fenêtre de Google et prise par le jeu (src/compte/passage.js).
+    // Son nom est l'empreinte d'un secret : qui le connaît a déjà la clé. Elle sert une fois, dix minutes au plus.
+    match /passages/{nom} {
+      allow get: if resource == null || request.time < resource.data.depot + duration.value(10, 'm');
+      allow delete: if true;
+      allow create: if request.auth != null
+        && nom.size() == 43
+        && request.resource.data.keys().hasOnly(['contenu', 'depot'])
+        && request.resource.data.contenu is string
+        && request.resource.data.contenu.size() < 4000
+        && request.resource.data.depot == request.time;
     }
 
     // Une fiche ne contient que la progression, et elle reste petite.

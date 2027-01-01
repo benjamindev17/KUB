@@ -12,12 +12,25 @@ Sur ton ordinateur (`npm run jeu`), on joue sans compte.
 2. `src/compte/firebase.js` échange ce jeton contre une session Firebase, gardée sur l'appareil.
 3. `src/compte/compte.js` tient la progression à jour : à l'ouverture, à la fin de chaque partie et quand on quitte la page, il lit la copie en ligne, garde le meilleur des deux, puis la réécrit. Une médaille ne peut pas se perdre.
 
+### Sur iPhone, depuis l'écran d'accueil
+
+Le jeu a alors sa propre mémoire, séparée de Safari. iOS ouvre Google dans une fenêtre à part, qui a encore une autre mémoire : c'est elle qui reçoit le jeton, et le jeu n'en sait rien. `src/compte/passage.js` fait le pont :
+
+1. avant de partir, le jeu tire un secret au sort ; Google le rend sans y toucher ;
+2. la fenêtre de Google demande « C'est bien toi ? », chiffre le jeton avec ce secret et le dépose dans la base, dans `passages` ;
+3. le jeu regarde toutes les secondes et demie si sa boîte est arrivée, la prend, l'efface et ouvre la session.
+
+La question n'est pas une politesse : sans elle, un lien piégé pourrait ouvrir la session de quelqu'un d'autre. Conséquence pour le joueur : se connecter dans Safari ne connecte pas l'icône de l'écran d'accueil. Il faut le faire une fois dans chacun.
+
+### Sans réseau
+
 La progression vit d'abord dans le navigateur. Sans réseau, rien ne change pour le joueur, et l'envoi se fait à la prochaine occasion.
 
 ## Ce qui est gardé
 
 - Par Firebase Authentication : le nom, l'adresse et la photo du compte Google.
 - Dans la base Firestore : une fiche par joueur, avec ses records, ses compteurs et les explications déjà lues. Les fiches du vrai jeu sont dans `joueurs`, celles de l'essai dans `joueurs-staging`.
+- Dans `passages`, quelques instants, un jeton chiffré que la base ne peut pas lire.
 
 La base est en Belgique (`europe-west1`). Cet emplacement ne peut plus changer. Les comptes eux-mêmes sont gérés par Google aux États-Unis.
 

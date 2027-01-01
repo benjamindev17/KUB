@@ -8,6 +8,9 @@
   padding: 20px;
   background: #3a106899;
 }
+.carte:focus {
+  outline: 0;
+}
 .carte {
   width: min(100%, 330px);
   padding: 28px 22px 20px;

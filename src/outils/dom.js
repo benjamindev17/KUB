@@ -16,7 +16,8 @@ export const dit = t => ($('#dit').textContent = t);
 /* Les couleurs derrière le jeu : on les voit autour de l'encoche d'un téléphone, et dans la barre du navigateur. */
 export function teintePage(ciel) {
   const { style } = document.documentElement;
-  style.setProperty('--fond', ciel[1]);
+  style.setProperty('--ciel-haut', ciel[0]);
+  style.setProperty('--ciel-bas', ciel.at(-1));
   style.setProperty('--ciel', `linear-gradient(${ciel.map((couleur, i) => `${couleur} ${26 * i}%`).join()})`);
   $('meta[name=theme-color]').content = ciel[0];
 }

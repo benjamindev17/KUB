@@ -11,7 +11,7 @@ import { lache } from '../jeu/gestes.js';
 import { effetsDuJeu } from '../jeu/nouveautes.js';
 import { ouvreModes } from '../modes.js';
 
-/* boutons : [texte, ce qu'il fait], le premier bien visible. Rend la carte. */
+/* boutons : [texte, ce qu'il fait], le premier bien visible ; aucun si l'on ne peut que fermer la fenêtre. Rend la carte. */
 export function ouvreDialogue(html, boutons) {
   etat.arret = true;
   lache();
@@ -31,7 +31,7 @@ export function ouvreDialogue(html, boutons) {
   });
   $('#voile').hidden = false;
   figeFond(true);
-  carte.querySelector('.gros').focus({ preventScroll: true });
+  (carte.querySelector('.gros') || carte).focus({ preventScroll: true });
   return carte;
 }
 

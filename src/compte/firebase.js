@@ -18,7 +18,7 @@ async function charge() {
     auth = A.initializeAuth(projet, { persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence] }),
     base = F.getFirestore(projet);
   await auth.authStateReady();
-  return { A, F, auth, fiche: (dossier, id) => F.doc(base, dossier, id) };
+  return { initializeApp, A, F, auth, fiche: (dossier, id) => F.doc(base, dossier, id) };
 }
 
 /* Le joueur déjà reconnu sur cet appareil, ou null. */
@@ -43,6 +43,25 @@ export async function lisFiches(id) {
 export async function ecrisFiche(id, contenu) {
   const { F, fiche } = await outils();
   await F.setDoc(fiche(FICHES, id), { ...contenu, maj: F.serverTimestamp() });
+}
+
+/* Les boîtes qui passent un jeton d'une fenêtre à l'autre (passage.js). Seul un joueur reconnu peut en poser une : on ouvre donc une session,
+   à part et sans rien garder, pour ne pas toucher à celle qui existe peut-être déjà dans ce navigateur. */
+export async function poseBoite(nom, contenu, jeton) {
+  const { initializeApp, A, F } = await outils(),
+    aPart = initializeApp(PROJET, nom);
+  await A.signInWithCredential(
+    A.initializeAuth(aPart, { persistence: A.inMemoryPersistence }),
+    A.GoogleAuthProvider.credential(null, jeton),
+  );
+  await F.setDoc(F.doc(F.getFirestore(aPart), 'passages', nom), { contenu, depot: F.serverTimestamp() });
+}
+export async function lisBoite(nom) {
+  const { F, fiche } = await outils(),
+    boite = await F.getDoc(fiche('passages', nom));
+  if (!boite.exists()) return null;
+  await F.deleteDoc(boite.ref);
+  return boite.data().contenu;
 }
 
 /* Efface tout : les fiches, puis le compte. Firebase exige une connexion toute fraîche, d'où le jeton.

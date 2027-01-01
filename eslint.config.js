@@ -1,6 +1,6 @@
 /* Le navigateur pour src/, Node pour le reste. Aucune dépendance : les règles sont listées une à une. */
 const navigateur =
-  'AudioContext Blob CSS DecompressionStream Image Path2D ResizeObserver Response URL URLSearchParams addEventListener atob btoa cancelAnimationFrame clearTimeout console crypto document fetch history localStorage location matchMedia navigator performance requestAnimationFrame sessionStorage setTimeout window';
+  'AudioContext Blob CSS DecompressionStream Image Path2D ResizeObserver Response TextDecoder TextEncoder URL URLSearchParams addEventListener atob btoa cancelAnimationFrame clearTimeout console crypto document fetch history localStorage location matchMedia navigator performance requestAnimationFrame sessionStorage setTimeout window';
 const node = 'Buffer URL console process setTimeout';
 const globales = noms => Object.fromEntries(noms.split(' ').map(n => [n, 'readonly']));
 

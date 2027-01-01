@@ -9,7 +9,8 @@ import { etat } from '../etat.js';
 import { $, dit } from '../outils/dom.js';
 import { enregistre, fusionne, quandOnPartage, remetAZero, sauve } from '../sauvegarde/sauvegarde.js';
 import { ecrisFiche, effaceTout, fermeSession, joueurReconnu, lisFiches, ouvreSession } from './firebase.js';
-import { retourDeGoogle, versGoogle } from './google.js';
+import { demandeEnCours, oublieLaDemande, retourDeGoogle, versGoogle } from './google.js';
+import { depose, releve } from './passage.js';
 import { COMPTE_DEMANDE } from './reglages.js';
 
 let joueur = null; // celui de Firebase, une fois reconnu
@@ -24,17 +25,63 @@ export const aUnCompte = () => COMPTE_DEMANDE && peutJouer();
 export function ouvreLeCompte() {
   if (!COMPTE_DEMANDE) return;
   quandOnPartage(synchronise);
-  $('#google').addEventListener('click', () => {
-    occupe(true);
-    versGoogle();
-  });
+  $('#google').addEventListener('click', () => vaChezGoogle('jouer'));
   addEventListener('pageshow', e => e.persisted && occupe(false)); // retour en arrière depuis la page de Google
   addEventListener('online', () => (joueur ? synchronise() : reconnais()));
 
   const retour = retourDeGoogle();
-  if (retour?.jeton) return retour.pourquoi === 'effacer' ? efface(retour.jeton) : connecte(retour.jeton);
-  if (retour && !sauve.joueur) plusTard(() => refuse($('#google'), 'Connexion annulée.'));
+  if (retour?.secret) plusTard(() => rapporte(retour));
+  else if (retour?.jeton) return recoit(retour);
+  else if (retour && !sauve.joueur) plusTard(() => refuse($('#google'), 'Connexion annulée.'));
+  else guette();
   reconnais();
+}
+const recoit = ({ pourquoi, jeton }) => (pourquoi === 'effacer' ? efface(jeton) : connecte(jeton));
+
+function vaChezGoogle(pourquoi) {
+  occupe(true);
+  versGoogle(pourquoi);
+  /* Toujours là : depuis l'écran d'accueil d'un iPhone, Google s'ouvre par-dessus le jeu, et le jeton revient par une boîte. */
+  setTimeout(() => {
+    if (!enChemin) occupe(false);
+    guette();
+  }, 1500);
+}
+
+/* Le jeu regarde si sa boîte est arrivée, tant que la demande court. */
+let guet = 0;
+async function guette() {
+  clearTimeout(guet);
+  const demande = demandeEnCours();
+  if (!demande) return;
+  const jeton = await releve(demande.secret).catch(() => null);
+  if (demandeEnCours()?.secret !== demande.secret) return; // on a redemandé entre-temps
+  if (!jeton) return (guet = setTimeout(guette, 1500));
+  oublieLaDemande();
+  recoit({ ...demande, jeton });
+}
+
+/* Cette fenêtre-ci n'est pas le jeu : c'est celle que l'iPhone a ouverte pour Google. Elle demande l'accord avant de rendre le jeton,
+   pour qu'un lien piégé ne puisse pas ouvrir la session de quelqu'un d'autre. */
+function rapporte({ pourquoi, jeton, secret }) {
+  const annonce = (titre, suite = '') => ouvreDialogue(`<h2 id="ct">${titre}</h2><p>${suite}</p>`, []),
+    rentre = 'Ferme cette fenêtre pour retourner dans KUB.';
+  if (!jeton) return annonce('Connexion annulée', rentre);
+  const quoi = pourquoi === 'effacer' ? 'supprimer ton compte' : 'se connecter avec ton compte Google',
+    accepte = async () => {
+      annonce('Un instant…');
+      await depose(secret, jeton).then(
+        () => annonce('C’est fait', rentre),
+        () => annonce('Connexion impossible', 'Ferme cette fenêtre, puis réessaie.'),
+      );
+    };
+  ouvreDialogue(
+    `<h2 id="ct">C’est bien toi ?</h2><p>KUB, sur ton écran d’accueil, demande à ${quoi}. Continue seulement si tu viens de le demander.</p>`,
+    [
+      ['Oui, continuer', accepte],
+      ['Non', () => annonce('Connexion annulée', rentre)],
+    ],
+  );
 }
 
 /* Le joueur s'est déjà connecté ici : on le retrouve sans rien lui demander. */
@@ -150,7 +197,7 @@ function demandeLaSuppression() {
     '<h2 id="ct">Supprimer ton compte ?</h2><p>Tes médailles, tes records et tes statistiques seront effacés pour toujours, sur tous tes appareils. Google va te demander de confirmer que c’est bien toi.</p>',
     [
       ['Garder mon compte', fermeDialogue],
-      ['Tout supprimer', () => versGoogle('effacer')],
+      ['Tout supprimer', () => vaChezGoogle('effacer')],
     ],
   );
 }

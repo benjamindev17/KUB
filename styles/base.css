@@ -2,7 +2,8 @@
 :root {
   color-scheme: light;
   /* les couleurs du ciel : le jeu les change avec la localisation (teintePage) */
-  --fond: #a03fc6;
+  --ciel-haut: #5f2fc4;
+  --ciel-bas: #ff9d4e;
   --ciel: linear-gradient(#5f2fc4, #a03fc6 26%, #ea589c 52%, #fb6c66 78%, #ff9d4e);
   --carte: #fff8f3;
   --trait: #c9b3dc;
@@ -22,12 +23,21 @@ body {
   overflow: hidden;
   overflow: clip;
   overscroll-behavior: none;
-  background: var(--fond);
+}
+html {
+  background: var(--ciel-bas);
+}
+/* Ouvert depuis l'écran d'accueil d'un iPhone, le jeu occupe tout l'écran, heure et batterie comprises. Mais tant que la page est plus courte
+   que l'écran, iOS lui retire la hauteur de l'heure et laisse une bande vide en bas (bug WebKit 301108) : on la fait aussi haute que lui. */
+@media (display-mode: standalone) {
+  html {
+    height: min(100lvh, calc(100% + env(safe-area-inset-top)));
+  }
 }
 body {
   /* Sur un téléphone à encoche, le jeu reste dans la partie sûre de l'écran, et le ciel continue derrière. */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
-  background: var(--ciel);
+  background: var(--ciel) repeat-x content-box border-box var(--ciel-haut);
   font: 500 17px/1.45 var(--courant);
   color: var(--texte);
   -webkit-text-size-adjust: 100%;

@@ -47,6 +47,10 @@ Le numéro d'une localisation sert de clé dans la progression. **On n'insère d
 
 Elles sont dessinées en 3D puis rangées dans `assets/images/`. Les capitales ont chacune une carte, un masque (ce qui passe devant le vélo) et, pour chaque localisation, un plateau et une planche de deux objets. L'accueil n'attend que Rotterdam ; le reste arrive derrière.
 
+## Le plein écran sur iPhone
+
+Ouvert depuis l'écran d'accueil, le jeu occupe tout l'écran. Le ciel passe derrière l'heure et la batterie, mais rien d'utile n'y est placé : `body` garde la marge de sécurité que donne iOS. Une règle de `styles/base.css` contourne un défaut d'iOS qui laissait une bande vide en bas. Elle ne peut se vérifier que sur un vrai iPhone.
+
 ## Sans réseau
 
 Une fois le jeu ouvert, `src/hors-ligne.js` envoie à `service.js` la liste de tout ce que la visite a chargé, et le navigateur le garde. La page elle-même est toujours demandée au réseau d'abord : une mise à jour arrive donc à l'ouverture suivante. Les capitales jamais ouvertes ont encore besoin du réseau la première fois.
