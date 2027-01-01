@@ -1,0 +1,71 @@
+/* Le compte Google : le bouton de l'accueil, le portrait du joueur, la sortie. */
+
+/* Le bouton de Google, comme Google le demande : son logo en couleurs, sur fond blanc. */
+#bas #google {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1f1f1f;
+  font: 700 18px/1.2 var(--courant);
+}
+#google:disabled {
+  opacity: 0.75;
+}
+
+/* La photo du compte, et le logo en pastille : on voit d'un coup d'œil qu'on est connecté avec Google. */
+#compte {
+  right: 14px;
+}
+.portrait .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.portrait .logo-google {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px #2a0a5a55;
+}
+.carte .portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 6px auto 2px;
+  border-radius: 21px;
+  color: #fff;
+  background: #b79bd0;
+}
+.carte .portrait svg {
+  width: 44px;
+  height: 44px;
+}
+.carte .portrait .logo-google {
+  right: -11px;
+  bottom: -11px;
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+}
+/* Tout en bas du profil, même quand la liste est courte. */
+#sortir {
+  flex: none;
+  min-height: 52px;
+  margin: auto 0 4px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px var(--trait);
+  font: 700 17px/1 var(--titre);
+}
+#sortir:active {
+  background: #efe3f6;
+}

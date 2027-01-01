@@ -2,7 +2,7 @@
 
 ## Ce que vit le joueur
 
-Il touche « Continuer avec Google » une fois par appareil. Ensuite le jeu s'ouvre directement, même sans réseau. Dans les options, « Compte » permet de se déconnecter ou de tout supprimer.
+Il touche « Continuer avec Google » une fois par appareil. Ensuite le jeu s'ouvre directement, même sans réseau. Dans le profil, sa photo Google est en haut à droite ; en la touchant, il voit son adresse et peut tout supprimer. « Se déconnecter » est tout en bas de la page.
 
 Sur ton ordinateur (`npm run jeu`), on joue sans compte.
 

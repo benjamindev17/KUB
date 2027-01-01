@@ -93,6 +93,7 @@ async function reconnais() {
     return; // sans réseau, on joue avec la progression de l'appareil
   }
   perdu = joueur?.uid !== sauve.joueur;
+  if (etat.phase === 'profil') poseLaPhoto();
   if (!perdu) return synchronise();
   joueur = null;
   if (etat.phase === 'accueil') montreEcran();
@@ -172,16 +173,47 @@ async function echange() {
   if (!pareil(contenu(sauve), contenu(fiches.at(-1)))) await ecrisFiche(joueur.uid, contenu(sauve));
 }
 
-/* ---- la carte « Compte » des options ---- */
-export function ouvreCompte() {
-  const carte = ouvreDialogue('<h2 id="ct">Compte</h2><p class="adresse"></p>', [
-    ['Fermer', fermeDialogue],
-    ['Se déconnecter', seDeconnecte],
-    ['Supprimer mon compte', demandeLaSuppression],
-  ]);
-  carte.querySelector('.adresse').textContent = joueur?.email || 'Connecté avec Google';
+/* ---- dans le profil ---- */
+
+/* La photo du compte Google, par-dessus la silhouette qui sert tant qu'on ne l'a pas. */
+export function poseLaPhoto() {
+  const cadre = $('#compte'),
+    source = joueur?.photoURL?.replace(/=s\d+-c$/, '=s256-c'),
+    deja = cadre.querySelector('.photo');
+  if (deja?.src === source) return;
+  if (!source) return deja?.remove();
+  const photo = new Image();
+  photo.className = 'photo';
+  photo.alt = '';
+  photo.referrerPolicy = 'no-referrer'; // sinon Google refuse parfois la photo
+  photo.onload = () => {
+    cadre.querySelector('.photo')?.remove();
+    cadre.prepend(photo);
+  };
+  photo.src = source;
 }
 
+export function ouvreCompte() {
+  const carte = ouvreDialogue(
+    '<i class="portrait" aria-hidden="true"></i><h2 id="ct">Connecté avec Google</h2><p class="adresse"></p>',
+    [
+      ['Fermer', fermeDialogue],
+      ['Supprimer mon compte', demandeLaSuppression],
+    ],
+  );
+  carte.querySelector('.portrait').append(...[...$('#compte').children].map(e => e.cloneNode(true)));
+  carte.querySelector('.adresse').textContent = joueur?.email || '';
+}
+
+export function demandeLaDeconnexion() {
+  ouvreDialogue(
+    '<h2 id="ct">Te déconnecter ?</h2><p>Ta progression reste sur ton compte. Tu la retrouveras en te reconnectant.</p>',
+    [
+      ['Rester connecté', fermeDialogue],
+      ['Se déconnecter', seDeconnecte],
+    ],
+  );
+}
 async function seDeconnecte() {
   ouvreDialogue('<h2 id="ct">Déconnexion…</h2>', [['Fermer', fermeDialogue]]);
   if (!(await synchronise())) return pasDeReseau('Ta dernière partie n’est pas encore enregistrée sur ton compte.');

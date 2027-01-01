@@ -2,6 +2,7 @@
 import { dessineBloc, dessineChrono, dessineMotif, dessineObjet } from '../affichage/blocs.js';
 import { art } from '../affichage/images.js';
 import { ctx, vignette } from '../affichage/toile.js';
+import { poseLaPhoto } from '../compte/compte.js';
 import { etat } from '../etat.js';
 import { CHRONO, LOCALISATIONS } from '../moteur/index.js';
 import { $, dit } from '../outils/dom.js';
@@ -32,7 +33,8 @@ export function remplitProfil() {
       <span class="sr">${MEDAILLES[i + 1]} : </span>${n}</li>`,
   );
   $('#moi .vitrine').innerHTML = `<p><b>${p}</b> ${pluriel(p, ['point', 'points'])}</p><ul>${vitrine.join('')}</ul>`;
-  $('#moi .stats').replaceChildren(...lignes(jeux.filter(Boolean).length, jeux.length).map(ligne));
+  $('#moi .stats ul').replaceChildren(...lignes(jeux.filter(Boolean).length, jeux.length).map(ligne));
+  poseLaPhoto();
 }
 
 /* [texte, valeur, petit dessin] */

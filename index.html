@@ -45,6 +45,7 @@
     <link rel="stylesheet" href="styles/dialogues.css" />
     <link rel="stylesheet" href="styles/bilan.css" />
     <link rel="stylesheet" href="styles/profil.css" />
+    <link rel="stylesheet" href="styles/compte.css" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body>
@@ -75,7 +76,10 @@
       <section id="moi" aria-labelledby="mt" hidden>
         <h2 id="mt">Profil</h2>
         <div class="vitrine"></div>
-        <ul class="stats" tabindex="0" aria-label="Statistiques"></ul>
+        <div class="stats" tabindex="0" role="region" aria-label="Statistiques">
+          <ul></ul>
+          <button id="sortir">Se déconnecter</button>
+        </div>
       </section>
 
       <button id="profil" class="coin" aria-label="Profil" hidden>
@@ -83,6 +87,14 @@
           <circle cx="12" cy="8" r="4.2" />
           <path d="M4 20.4c.8-4.2 3.9-6.4 8-6.4s7.2 2.2 8 6.4" />
         </svg>
+      </button>
+      <!-- Dans le profil : la photo du compte Google vient par-dessus la silhouette. -->
+      <button id="compte" class="coin portrait" aria-label="Mon compte Google" hidden>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4.2" />
+          <path d="M4 20.4c.8-4.2 3.9-6.4 8-6.4s7.2 2.2 8 6.4" />
+        </svg>
+        <img class="logo-google" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" />
       </button>
       <button id="retour" class="coin" aria-label="Quitter la partie" hidden>
         <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>

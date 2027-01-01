@@ -69,6 +69,7 @@ function figeFond(fige) {
     '#profil',
     '#moi',
     '#options',
+    '#compte',
     '#bas',
     '#points',
     '#dezoome',

@@ -1,5 +1,4 @@
-/* Les options : le son, la notice, le compte. */
-import { aUnCompte, ouvreCompte } from '../../compte/compte.js';
+/* Les options : le son et la notice. */
 import { ENVIRONNEMENT, VERSION } from '../../config.js';
 import { etat } from '../../etat.js';
 import { $ } from '../../outils/dom.js';
@@ -19,7 +18,6 @@ export function ouvreOptions() {
     `<h2 id="ct">Options</h2>
     <div class="ligne"><span id="ls">Son</span><button class="bascule" id="osn" role="switch" aria-labelledby="ls" aria-checked="${sauve.son}"></button></div>
     <button class="ligne" id="ono">Notice${CHEVRON}</button>
-    ${aUnCompte() && !G ? `<button class="ligne" id="oco">Compte${CHEVRON}</button>` : ''}
     ${ENVIRONNEMENT === 'staging' ? `<p>Version d’essai ${VERSION}</p>` : ''}`,
     G
       ? [
@@ -31,10 +29,6 @@ export function ouvreOptions() {
   $('#ono').addEventListener('click', () => {
     son.clic();
     ouvreNotice();
-  });
-  $('#oco')?.addEventListener('click', () => {
-    son.clic();
-    ouvreCompte();
   });
   $('#osn').addEventListener('click', e => {
     sauve.son = !sauve.son;

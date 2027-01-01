@@ -1,6 +1,6 @@
 /* Ce que chaque écran montre, et où mènent les boutons qui l'entourent. */
 import { app } from '../affichage/toile.js';
-import { peutJouer } from '../compte/compte.js';
+import { aUnCompte, demandeLaDeconnexion, ouvreCompte, peutJouer } from '../compte/compte.js';
 import { etat } from '../etat.js';
 import { $, vibre } from '../outils/dom.js';
 import { son } from '../sons/sons.js';
@@ -39,6 +39,10 @@ export function montreEcran() {
   $('#profil').hidden = !accueil || !peutJouer();
   $('#retour').hidden = accueil;
   $('#moi').hidden = phase !== 'profil';
+  /* dans le profil, le compte prend la place des options */
+  $('#compte').hidden = phase !== 'profil' || !aUnCompte();
+  $('#options').hidden = !$('#compte').hidden;
+  $('#sortir').hidden = !aUnCompte();
   $('#modes').hidden = phase !== 'modes';
   $('#capitales').hidden = phase !== 'globe';
   $('#bulle').hidden = true;
@@ -71,6 +75,8 @@ export function brancheNavigation() {
   au('#points', () => ouvreNotice(true));
   au('#dezoome', () => basculePanneau(false));
   au('#options', ouvreOptions);
+  au('#compte', ouvreCompte);
+  au('#sortir', demandeLaDeconnexion);
   $('#jouer').addEventListener('click', ouvreModes);
   $('#profil').addEventListener('click', ouvreProfil);
   $('#histoire').addEventListener('click', ouvreGlobe);
